@@ -15,5 +15,15 @@ ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES;
 ```
+Make sure that the settings is correct if you encounter any issues running this codes block.
+* Enable LOCAL_INFILE on server side: 
+  Find the configuration file: 'C:\ProgramData\MySQL\MySQL Server 8.0\my.ini', add 'local_infile=1' under section 'mysqld'.
+  You can check whether the setting is updated by running: ```SHOW GLOBAL VARIABLES LIKE 'local_infile';```
+* Enable LOCAL_INFILE in the connection settings if using a client application (I'm using MySQLWorkbench)
+  Go to Database -> Manage Connection -> Advanced -> Add 'others' box : ```OPT_LOCAL_INFILE=1```
+* If problem incurred because of timeout, Edit -> Preference and increase timeout period under SQL Editor tab. 
+
+Always remember to recheck the number of rows imported to avoid double import. 
+
 
 
